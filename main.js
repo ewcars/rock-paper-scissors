@@ -5,9 +5,15 @@ const divEl = document.querySelector("#div-el")
 let humanScore = 0;
 let computerScore = 0;
 
-btnRock.addEventListener("click", getRock)
-btnPaper.addEventListener("click", getPaper)
-btnScissors.addEventListener("click", getScissors)
+btnRock.addEventListener("click", function(){
+    playRound(btnRock.value)
+})
+btnPaper.addEventListener("click", function(){
+    playRound(btnPaper.value)
+})
+btnScissors.addEventListener("click", function(){
+    playRound(btnScissors.value)
+})
 
 
 function getComputerChoice() {
@@ -21,21 +27,9 @@ function getComputerChoice() {
     }
 }
 
-function getRock() {
-    return "rock"
-}
-
-function getPaper() {
-    return "paper"
-}
-
-function getScissors() {
-    return "scissors"
-}
 
 
 
-function playGame() {
     function playRound(humanChoice, computerChoice) {
         humanChoice = humanChoice.toLowerCase()
         if (humanChoice === computerChoice) {
@@ -56,8 +50,7 @@ function playGame() {
             divEl.textContent = `You won, ${humanChoice} beats ${computerChoice}. Score: ${humanScore} - ${computerScore}`;
         }
     }
-
-    /*for (let i = 0; i < 5; i++){
+    while (humanScore === 5 || computerScore === 5) {
         const humanSelection = getHumanChoice();
         const computerSelection = getComputerChoice();
         if (i == 4) {
@@ -66,8 +59,7 @@ function playGame() {
         } else {
             playRound(humanSelection, computerSelection)
         }
-    } */
-}
+    } 
 
 
 playGame()
