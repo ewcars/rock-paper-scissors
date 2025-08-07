@@ -19,7 +19,8 @@ function getHumanChoice() {
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
-function playRound(humanChoice, computerChoice) {
+function playGame() {
+    function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase()
     if (humanChoice === computerChoice) {
         console.log(`It's a draw, ${humanChoice} and ${computerChoice} are equal`)
@@ -28,15 +29,17 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === "paper" && computerChoice === "scissors") ||
         (humanChoice === "scissors" && computerChoice === "rock")
     ) {
-        console.log(`You lost, ${humanChoice} loses to ${computerChoice}`);
         computerScore++;
+        console.log(`You lost, ${humanChoice} loses to ${computerChoice}. Score: ${humanScore} - ${computerScore}`);
     } else if (
         (humanChoice === "rock" && computerChoice === "scissors") ||
         (humanChoice === "paper" && computerChoice === "rock") ||
         (humanChoice === "scissors" && computerChoice === "paper") 
     ) {
-        console.log(`You won, ${humanChoice} beats ${computerChoice}`)
         humanScore++;
+        console.log(`You won, ${humanChoice} beats ${computerChoice}. Score: ${humanScore} - ${computerScore}`)
     }
 }
 
+
+}
