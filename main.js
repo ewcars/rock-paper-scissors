@@ -28,12 +28,15 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === "paper" && computerChoice === "scissors") ||
         (humanChoice === "scissors" && computerChoice === "rock")
     ) {
-        console.log(`You lost, ${humanChoice} loses to ${computerChoice}`)
+        console.log(`You lost, ${humanChoice} loses to ${computerChoice}`);
+        computerScore++;
     } else if (
         (humanChoice === "rock" && computerChoice === "scissors") ||
         (humanChoice === "paper" && computerChoice === "rock") ||
         (humanChoice === "scissors" && computerChoice === "paper") 
     ) {
         console.log(`You won, ${humanChoice} beats ${computerChoice}`)
+        humanScore++;
     }
 }
+
