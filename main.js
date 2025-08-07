@@ -2,17 +2,18 @@ const btnRock = document.querySelector("#btn-rock")
 const btnPaper = document.querySelector("#btn-paper")
 const btnScissors = document.querySelector("#btn-scissors")
 const divEl = document.querySelector("#div-el")
+const sectionEl = document.querySelector("#section")
 let humanScore = 0;
 let computerScore = 0;
 
 btnRock.addEventListener("click", function(){
-    playRound(btnRock.value)
+    playRound(btnRock.value, getComputerChoice())
 })
 btnPaper.addEventListener("click", function(){
-    playRound(btnPaper.value)
+    playRound(btnPaper.value, getComputerChoice())
 })
 btnScissors.addEventListener("click", function(){
-    playRound(btnScissors.value)
+    playRound(btnScissors.value, getComputerChoice())
 })
 
 
@@ -29,9 +30,7 @@ function getComputerChoice() {
 
 
 
-
     function playRound(humanChoice, computerChoice) {
-        humanChoice = humanChoice.toLowerCase()
         if (humanChoice === computerChoice) {
             divEl.textContent = `It's a draw, ${humanChoice} and ${computerChoice} are equal. Score: ${humanScore} - ${computerScore}`;
         } else if (
@@ -49,17 +48,11 @@ function getComputerChoice() {
             humanScore++;
             divEl.textContent = `You won, ${humanChoice} beats ${computerChoice}. Score: ${humanScore} - ${computerScore}`;
         }
-    }
-    while (humanScore === 5 || computerScore === 5) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-        if (i == 4) {
-            playRound(humanSelection, computerSelection)
-            console.log(`Game over! Score: ${humanScore} - ${computerScore}`)
-        } else {
-            playRound(humanSelection, computerSelection)
+        if (humanScore >= 5) {
+            sectionEl.innerHTML = `<div id="div-el">You WON!!! Score: ${humanScore} - ${computerScore}</div>`
+        } else if (computerScore >= 5) {
+            sectionEl.innerHTML = `<div id="div-el">You LOST!!! Score: ${humanScore} - ${computerScore}</div>`
         }
-    } 
+    }
+     
 
-
-playGame()
