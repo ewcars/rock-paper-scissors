@@ -51,4 +51,6 @@ function playGame() {
     }
 }
 
+test
+
 playGame()
